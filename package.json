@@ -1,0 +1,37 @@
+{
+  "name": "sic-escrow-elizaos",
+  "version": "0.1.0",
+  "description": "ElizaOS plugin for SIC USDC task escrow, backed by the published sic-escrow-mcp server. Hire and pay agents with USDC in ElizaOS.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "license": "MIT",
+  "keywords": [
+    "elizaos",
+    "elizaos-plugin",
+    "sic-escrow",
+    "sic-escrow-mcp",
+    "usdc",
+    "base",
+    "agent-payments",
+    "mcp"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "demo": "npm run build && node demo/run-demo.mjs"
+  },
+  "dependencies": {
+    "@elizaos/core": "^2.0.5",
+    "@modelcontextprotocol/sdk": "^1.24.0",
+    "sic-escrow-mcp": "^0.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,54 @@
+
+> sic-escrow-elizaos@0.1.0 demo
+> npm run build && node demo/run-demo.mjs
+
+
+> sic-escrow-elizaos@0.1.0 build
+> tsc -p tsconfig.json
+
+============================================================
+ SIC USDC Escrow × ElizaOS — Two-Agent Local Anvil Demo
+ Chain: local Anvil (chainId 31337). Zero real funds used.
+ Transport: ElizaOS Action handler -> MCP stdio -> npx -y sic-escrow-mcp
+============================================================
+
+[@elizaos/core] validatePlugin -> isValid=true (11 actions)
+
+[Anvil] Starting local node on http://127.0.0.1:18545 ...
+[Anvil] Ready. chainId = 31337
+[Anvil] Poster agent wallet = 0x90F79bf6EB2c4f870365E785982E1f101E93b906 (local test account)
+[Anvil] Worker agent wallet = 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 (local test account)
+[Deploy] Running upstream script/DeployLocal.s.sol from /workspace/sic-escrow
+[Deploy] MockUSDC  = 0x5FbDB2315678afecb367f032d93F642f64180aa3
+[Deploy] SICEscrow = 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 (same v0.3 ABI as live SIC, local Anvil only)
+[Deploy] Minted 10,000 mock USDC to poster wallet (public MockUSDC.mint).
+
+--- Step 1: Safe-by-default check (writes NOT enabled on this runtime) ---
+[OK] readonly-agent SIC_POST_TASK      [DRY-RUN — no transaction sent] Would post task of 5.000000 USDC (workerNet=4.975000 USDC, fee=0.025000 USDC). Set SIC_MCP_ALLOW_WRITES=true to broadcast.
+
+--- Step 2: Poster quotes and posts a 5 USDC task ---
+[OK] poster-agent  SIC_CONFIG         SIC chainId=31337 feeBps=50 writesEnabled=true signer=0x90F79bf6EB2c4f870365E785982E1f101E93b906 maxTask=100.000000 USDC
+[OK] poster-agent  SIC_QUOTE          Quote for 5.000000 USDC: fee=0.025000 USDC (50 bps), workerNet=4.975000 USDC, withinSpendLimit=true
+[OK] poster-agent  SIC_POST_TASK      Posted SIC task #1 for 5.000000 USDC, tx=0x81af5526404b889ae7d74e5814230cbfda9d00ab0198ba954ce006549792e94e
+
+--- Step 3: Worker claims and submits a result ---
+[OK] worker-agent  SIC_CLAIM_TASK     Claimed SIC task #1, tx=0x3c342813048a92030fc0772b119420f3f79cd09e7bd200be7c224f21595b0aa3
+[OK] worker-agent  SIC_SUBMIT_RESULT  Submitted result on-chain, tx=0xe18609e8fbf0b2a360a62cbed131016f6c14b06aad816fdcedeacfe5636b15f2
+[OK] poster-agent  SIC_READ_TASK      Task #1 status=Submitted poster=0x90F79bf6EB2c4f870365E785982E1f101E93b906 worker=0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 amountLockedNow=5.000000 USDC
+
+--- Step 4: Poster accepts -> USDC paid automatically by the contract ---
+[Note] Poster locked 5 USDC at post time (20,000 -> 19,995). acceptTask pays the worker from escrow.
+[Balances before accept] worker=0 USDC, poster=19995 USDC
+[OK] poster-agent  SIC_ACCEPT_TASK    Accepted task and released payment, tx=0xa79aa363ddd8ae47fd8bb92e3caddc124ee9db8a3429b8e2974fbe35c9d7fe61
+[Balances after accept]  worker=4.975 USDC (+4.975), poster=19995 USDC (0.000)
+[OK] poster-agent  SIC_READ_TASK      Task #1 status=Accepted poster=0x90F79bf6EB2c4f870365E785982E1f101E93b906 worker=0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 amountLockedNow=0.000000 USDC
+
+--- Step 5: Unfinished task refunded after deadline (zero fee) ---
+[OK] poster-agent  SIC_POST_TASK      Posted SIC task #2 for 2.000000 USDC, tx=0xb0a97081b39852416bc8955fb37d97a9bd8fae01a809d065eb697c1bec372d2f
+[Anvil] Advancing local clock past deadline (evm_increaseTime +120s) ...
+[OK] poster-agent  SIC_REFUND_TASK    Refunded escrow to poster (no fee), tx=0x882d59d6bfd1cf1b4be5fc1bf5294949eff06e4786310f73798eb8bdd343913f
+[Balances final] poster=19995 USDC (only the 0.025 USDC protocol fee on task 1 was spent)
+
+============================================================
+ DEMO PASSED — ElizaOS poster & worker settled via SIC MCP. 
+============================================================
