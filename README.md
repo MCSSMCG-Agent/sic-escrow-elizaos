@@ -43,14 +43,16 @@ Requirements: Node.js >= 20, npm, and [Foundry](https://book.getfoundry.sh/) (`a
 ```bash
 git clone https://github.com/MCSSMCG-Agent/sic-escrow-elizaos.git
 cd sic-escrow-elizaos
-npm install
+npm ci
 npm run demo
 ```
+
+Dependency audit: `sic-escrow-mcp` is pinned to `^0.1.1` with an `overrides` entry forcing `zod` to `^4.6.7`, so `npm audit --omit=dev` reports **0 vulnerabilities** (resolves advisory `GHSA-mrhx-c7xc-m3w5` from upstream's `^3.25.76` zod range). `package-lock.json` points at `registry.npmjs.org`.
 
 What `npm run demo` does (all on **local Anvil, chainId 31337**):
 
 1. Starts local Anvil on `127.0.0.1:18545`.
-2. Clones `siccfo/sic-escrow` (or uses `SIC_REPO_PATH` if set) and runs the repo's own `script/DeployLocal.s.sol` to deploy its `MockUSDC` and `SICEscrow` contracts.
+2. Clones `siccfo/sic-escrow` into `.cache/sic-escrow-upstream` (or uses `SIC_REPO_PATH` if set), installs its pinned Foundry dependencies with `forge install foundry-rs/forge-std@v1.11.0 OpenZeppelin/openzeppelin-contracts@v5.3.0` if missing (same versions as upstream `Makefile` `deps`), and runs the repo's own `script/DeployLocal.s.sol` to deploy its `MockUSDC` and `SICEscrow` contracts.
 3. Validates the plugin with `@elizaos/core`'s `validatePlugin`.
 4. Checks the safe default: a runtime without `SIC_MCP_ALLOW_WRITES` calls `SIC_POST_TASK` and gets a dry-run preview — nothing is posted on-chain.
 5. Runs two independent ElizaOS agent runtimes (each with its own `npx -y sic-escrow-mcp` stdio session):

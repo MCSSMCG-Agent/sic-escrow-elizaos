@@ -143,6 +143,15 @@ async function main() {
         run("git", ["clone", "--depth", "1", "https://github.com/siccfo/sic-escrow.git", sicRepo]);
       }
     }
+    const hasDeps =
+      fs.existsSync(path.join(sicRepo, "lib/forge-std/src/Script.sol")) &&
+      fs.existsSync(path.join(sicRepo, "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol"));
+    if (!hasDeps) {
+      log("[Deploy] Installing pinned upstream dependencies via forge install (forge-std v1.11.0, openzeppelin v5.3.0) ...");
+      run("forge", ["install", "foundry-rs/forge-std@v1.11.0", "OpenZeppelin/openzeppelin-contracts@v5.3.0"], {
+        cwd: sicRepo,
+      });
+    }
     log(`[Deploy] Running upstream script/DeployLocal.s.sol from ${sicRepo}`);
     const forgeOut = run("forge", ["script", "script/DeployLocal.s.sol:DeployLocal", "--rpc-url", RPC, "--broadcast"], {
       cwd: sicRepo,
