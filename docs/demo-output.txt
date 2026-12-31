@@ -18,9 +18,6 @@
 [Anvil] Ready. chainId = 31337
 [Anvil] Poster agent wallet = 0x90F79bf6EB2c4f870365E785982E1f101E93b906 (local test account)
 [Anvil] Worker agent wallet = 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 (local test account)
-
-[Deploy] Cloning upstream siccfo/sic-escrow (--depth 1) ...
-[Deploy] Installing pinned upstream dependencies via forge install (forge-std v1.11.0, openzeppelin v5.3.0) ...
 [Deploy] Running upstream script/DeployLocal.s.sol from /workspace/sic-escrow-elizaos/.cache/sic-escrow-upstream
 [Deploy] MockUSDC  = 0x5FbDB2315678afecb367f032d93F642f64180aa3
 [Deploy] SICEscrow = 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 (same v0.3 ABI as live SIC, local Anvil only)
@@ -32,24 +29,24 @@
 --- Step 2: Poster quotes and posts a 5 USDC task ---
 [OK] poster-agent  SIC_CONFIG         SIC chainId=31337 feeBps=50 writesEnabled=true signer=0x90F79bf6EB2c4f870365E785982E1f101E93b906 maxTask=100.000000 USDC
 [OK] poster-agent  SIC_QUOTE          Quote for 5.000000 USDC: fee=0.025000 USDC (50 bps), workerNet=4.975000 USDC, withinSpendLimit=true
-[OK] poster-agent  SIC_POST_TASK      Posted SIC task #1 for 5.000000 USDC, tx=0x32ae3605ddc5adb4c82e66282aa2738ac6b9a606f40fee6590302a31d856f741
+[OK] poster-agent  SIC_POST_TASK      Posted SIC task #1 for 5.000000 USDC, tx=0x7cd2865dee23374e7470b8f8a20bd49c37efefb3949dfa610364344c6f9236dd
 
 --- Step 3: Worker claims and submits a result ---
-[OK] worker-agent  SIC_CLAIM_TASK     Claimed SIC task #1, tx=0x734a0c872fd4f4e0f4dc0866ec591fbfd3f205f8c0c364a147ec4a43b9d4ae61
-[OK] worker-agent  SIC_SUBMIT_RESULT  Submitted result on-chain, tx=0xaa46a9f71fd8b4ee51ce8a7b09c48b1875b0190415cf58bfbe45f10a7fd58a59
+[OK] worker-agent  SIC_CLAIM_TASK     Claimed SIC task #1, tx=0x1852148a9df4f24eaaeb8e24035c0fcfd3cc3fab9009e090946841a26915438e
+[OK] worker-agent  SIC_SUBMIT_RESULT  Submitted result on-chain, tx=0x7f67267687824adb02a7509522368e20dc8b0f938a8188ec496223a80e56ec61
 [OK] poster-agent  SIC_READ_TASK      Task #1 status=Submitted poster=0x90F79bf6EB2c4f870365E785982E1f101E93b906 worker=0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 amountLockedNow=5.000000 USDC
 
 --- Step 4: Poster accepts -> USDC paid automatically by the contract ---
 [Note] Poster locked 5 USDC at post time (20,000 -> 19,995). acceptTask pays the worker from escrow.
 [Balances before accept] worker=0 USDC, poster=19995 USDC
-[OK] poster-agent  SIC_ACCEPT_TASK    Accepted task and released payment, tx=0xb83fd1e66cc6c2f6ca10aa4efb8da528405d097a1881cc718f8708ffe295a762
+[OK] poster-agent  SIC_ACCEPT_TASK    Accepted task and released payment, tx=0x60ea52f65b7b84a1f1ba5dd9d24b1f00357f546294e21052b0f851ed9c8af1bc
 [Balances after accept]  worker=4.975 USDC (+4.975), poster=19995 USDC (0.000)
 [OK] poster-agent  SIC_READ_TASK      Task #1 status=Accepted poster=0x90F79bf6EB2c4f870365E785982E1f101E93b906 worker=0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 amountLockedNow=0.000000 USDC
 
 --- Step 5: Unfinished task refunded after deadline (zero fee) ---
-[OK] poster-agent  SIC_POST_TASK      Posted SIC task #2 for 2.000000 USDC, tx=0x345446ecd87c909fc25606ad9d69f34bad8d4ddb4eec2cfbf49b558545892496
+[OK] poster-agent  SIC_POST_TASK      Posted SIC task #2 for 2.000000 USDC, tx=0x7b7073e6594a7c80cca51dd7361115138b07bbe228f33171cf16876c28aca82f
 [Anvil] Advancing local clock past deadline (evm_increaseTime +120s) ...
-[OK] poster-agent  SIC_REFUND_TASK    Refunded escrow to poster (no fee), tx=0x6503c9e59db1905eaf67af2c94c0457d0999fce46e79af7d6005a13e3775e325
+[OK] poster-agent  SIC_REFUND_TASK    Refunded escrow to poster (no fee), tx=0x16c79ad0151c18e961b9a64b044e835999aeffc8ac34cd9a40cea95c7a57964a
 [Balances final] poster=19995 USDC (only the 0.025 USDC protocol fee on task 1 was spent)
 
 ============================================================

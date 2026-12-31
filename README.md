@@ -47,7 +47,7 @@ npm ci
 npm run demo
 ```
 
-Dependency audit: `sic-escrow-mcp` is pinned to `^0.1.1` with an `overrides` entry forcing `zod` to `^4.6.7`, so `npm audit --omit=dev` reports **0 vulnerabilities** (resolves advisory `GHSA-mrhx-c7xc-m3w5` from upstream's `^3.25.76` zod range). `package-lock.json` points at `registry.npmjs.org`.
+Dependency audit: `sic-escrow-mcp` is pinned to `^0.1.2` (which ships `zod ^4.6.6` upstream, resolving `GHSA-mrhx-c7xc-m3w5`) with an `overrides` entry forcing `ws` to `^8.23.4` (fixing `viem@2.58.15`'s exact pin of `ws@8.23.1`), so `npm audit --omit=dev` reports **0 vulnerabilities**. `package-lock.json` points at `registry.npmjs.org`.
 
 What `npm run demo` does (all on **local Anvil, chainId 31337**):
 
